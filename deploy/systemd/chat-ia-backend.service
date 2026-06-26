@@ -1,0 +1,23 @@
+[Unit]
+Description=Chat IA — Backend FastAPI (Ollama)
+Documentation=https://github.com/ollama/ollama
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=user
+Group=user
+WorkingDirectory=/home/user/chat_ia/backend
+EnvironmentFile=/home/user/chat_ia/.env
+ExecStart=/home/user/chat_ia/backend/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+
+# Segurança básica
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
